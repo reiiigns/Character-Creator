@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Character appearance recipe, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "baseId", "baseRevision", "sliders", "hair", "eyeColor", "skinTone", "makeup"],
+  "properties": {
+    "version": { "const": 1 },
+    "baseId": { "$ref": "#/$defs/id" },
+    "baseRevision": { "type": "integer", "minimum": 1 },
+    "sliders": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "type": "number", "minimum": -1, "maximum": 1 }
+    },
+    "hair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["styleId", "color"],
+      "properties": {
+        "styleId": { "$ref": "#/$defs/id" },
+        "color": { "$ref": "#/$defs/color" }
+      }
+    },
+    "eyeColor": { "$ref": "#/$defs/color" },
+    "skinTone": { "$ref": "#/$defs/id" },
+    "makeup": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["optionId", "color", "opacity"],
+        "properties": {
+          "optionId": { "$ref": "#/$defs/id" },
+          "color": { "$ref": "#/$defs/color" },
+          "opacity": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$" },
+    "color": { "type": "string", "pattern": "^#[a-fA-F0-9]{6}$", "description": "Six-digit sRGB color" }
+  }
+}

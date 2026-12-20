@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "baseId": "human.neutral",
+  "baseRevision": 1,
+  "sliders": {
+    "face.jaw-width": -0.2,
+    "face.nose-bridge": 0.35,
+    "face.cheek-height": 0.45
+  },
+  "hair": { "styleId": "hair.short-curls", "color": "#7e3e2b" },
+  "eyeColor": "#5d746e",
+  "skinTone": "skin.warm-03",
+  "makeup": [{ "optionId": "makeup.soft-liner", "color": "#3c2934", "opacity": 0.42 }]
+}
